@@ -1,0 +1,58 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* small custom utilities for this assignment */
+:root { --accent: #0b63ff; --muted: #6b7280; }
+.container-max { max-width: 1100px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+
+/* --- paste at end of src/index.css --- */
+
+/* sensible default for all images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* hero image: don't be taller than 420px on desktop */
+.hero-right img,
+.hero img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* gallery main image (keeps full product visible) */
+.gallery-main img,
+.product-gallery-main img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-height: 480px;    /* change this to 360px/420px if you prefer smaller */
+  object-fit: contain;  /* keeps entire product visible, letterbox if needed */
+}
+
+/* thumbnails: fixed small square */
+.thumbnails img,
+.product-thumbs img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* smaller thumbnails on phones */
+@media (max-width: 480px) {
+  .gallery-main img { max-height: 320px; }
+  .thumbnails img { width: 56px; height: 56px; }
+}
+
+/* optional: limit logo size in header */
+.site-header .logo img {
+  max-width: 120px;
+  height: auto;
+}
